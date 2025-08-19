@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" style="--background-image-url: url('https://i.pinimg.com/736x/96/f0/b0/96f0b0e830d76793a7eb34c9d503f95b.jpg');">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Tienda de Peluches</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a href="javascript:history.back()" class="back-button" aria-label="Volver atrás">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    
+    <div class="login-page">
+        <div class="login-form-container">
+            <h2 class="form-title">Iniciar Sesión</h2>
+            <form action="#" method="post">
+                <div class="input-group">
+                    <i class="fas fa-envelope icon"></i>
+                    <input type="email" id="email" name="email" placeholder="Correo Electrónico" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Contraseña" required>
+                </div>
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Recordarme</label>
+                    </div>
+                    <a href="#" class="forgot-password">¿Olvidaste tu Contraseña?</a>
+                </div>
+                <button type="submit" class="login-button">Entrar</button>
+            </form>
+            <div class="register-link">
+                ¿No tienes una cuenta? <a href="#">Regístrate</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

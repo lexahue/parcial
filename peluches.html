@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tienda de Peluches</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* Estilos para el carrito y botón vaciar */
+        .cart-dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--background-color, #fff);
+            border: 1px solid #ccc;
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+        }
+        .cart-dropdown.active {
+            display: flex;
+        }
+        #cart-items {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        #cart-items li {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 0.9rem;
+            color: var(--text-color, #333);
+        }
+        .cart-total {
+            font-weight: 700;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+        }
+        .clear-cart-button, .checkout-button {
+            cursor: pointer;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            margin-top: 6px;
+        }
+        .clear-cart-button {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .clear-cart-button:hover {
+            background-color: #c0392b;
+        }
+        .checkout-button {
+            background-color: #27ae60;
+            color: white;
+        }
+        .checkout-button:hover {
+            background-color: #1e8449;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="#" class="logo-link">
+                    <img src="img/logo.png" alt="Logo de la tienda" class="header-logo" />
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="peluches.html" class="nav-link">Peluches</a></li>
+                    <li class="nav-item"><a href="servicios.html" class="nav-link">Servicios</a></li>
+                    <li class="nav-item"><a href="promociones.html" class="nav-link">Promociones</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar..." class="search-input" />
+                    <button class="search-button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+                </div>
+                <a href="login.html" class="login-link">
+                    <i class="fas fa-user login-icon"></i>
+                    <span class="login-text">Iniciar Sesión</span>
+                </a>
+                <div class="cart-container">
+                    <a href="#" class="cart-link" id="cart-icon">
+                        <i class="fas fa-shopping-cart cart-icon"></i>
+                        <span class="cart-text">Carrito</span>
+                        <span id="cart-count" class="cart-count">0</span>
+                    </a>
+                    <div id="cart-dropdown" class="cart-dropdown">
+                        <ul id="cart-items"></ul>
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cart-total-price">$0</span>
+                        </div>
+                        <button id="clear-cart-button" class="clear-cart-button">Vaciar carrito</button>
+                        <button id="checkout-button" class="checkout-button">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-section">
+            <h2 class="section-title">Productos</h2>
+            <div class="products-grid">
+                <!-- Producto ejemplo -->
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/aa/1e/27/aa1e2763797ebe49db0f7352753d6dd7.jpg" alt="Panda Rojo" />
+                    <h3>PANDA ROJO</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="48500">$48.500</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <!-- Repite productos aquí como antes -->
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/1200x/2e/8b/57/2e8b57380154df55f1d7ea6fd6a9f045.jpg" alt="Nutrias" />
+                    <h3>NUTRIAS</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="73000">$73.000</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/d2/20/4c/d2204c59ce2ebe89a07bbddce9bccd7a.jpg" alt="Pochacco Mc Donald">
+                    <h3>POCHACCO MC DONALD</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="50999">$50.999</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/23/6f/88/236f88920bdc929f7059181942383a37.jpg" alt="Kuromi">
+                    <h3>KUROMI</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="45000">$45.000</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/a9/dd/75/a9dd75b98a59b7d49484d8f581f11b74.jpg" alt="Tiburon">
+                    <h3>TIBURON</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="105000">$105.000</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/49/74/97/4974970227b75e67193105d6759a6b7d.jpg" alt="Ajolote">
+                    <h3>AJOLOTE</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="80000">$80.000</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/fd/32/bf/fd32bf2a9674cc41242e86506590539b.jpg" alt="Mapache">
+                    <h3>MAPACHE</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="65000">$65.000</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/30/3f/95/303f950219968aa10c91c08f56e28564.jpg" alt="Pato Banana">
+                    <h3>PATO BANANA</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="95990">$95.990</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/c1/bf/d7/c1bfd775ce5539357981bc6de0d80ed5.jpg" alt="Oso Hamburguesa">
+                    <h3>OSO HAMBURGUESA</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="95990">$95.990</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/1200x/2e/75/a9/2e75a97b3a05704bf56e01573601b8ba.jpg" alt="Garfield">
+                    <h3>GARFIELD</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="product-price" data-price="95990">$95.990</p>
+                    <button class="buy-button add-to-cart-button">Comprar</button>
+                </div>
+                <!-- Agrega el resto de los productos como en tu código original -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-social">
+            <a href="https://www.facebook.com/tupagina" target="_blank" aria-label="Facebook">
+                <span class="social-icon-box"><i class="fab fa-facebook-f"></i></span>
+            </a>
+            <a href="https://www.instagram.com/tucuenta" target="_blank" aria-label="Instagram">
+                <span class="social-icon-box"><i class="fab fa-instagram"></i></span>
+            </a>
+            <a href="https://www.tiktok.com/@tucuenta" target="_blank" aria-label="TikTok">
+                <span class="social-icon-box"><i class="fab fa-tiktok"></i></span>
+            </a>
+        </div>
+        <div class="footer-center">
+            <p>&copy; 2025 Mi Tienda de Peluches. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="theme-switcher"><i class="fas fa-moon"></i></div>
+    <a href="https://wa.me/TUNUMERO" class="whatsapp-bubble" target="_blank" aria-label="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- LÓGICA DEL CAMBIO DE TEMA ---
+            const themeSwitcher = document.querySelector('.theme-switcher');
+            const body = document.body;
+            const hideZone = window.innerWidth - 150;
+            const savedTheme = localStorage.getItem('theme');
+
+            if (savedTheme === 'dark-mode') {
+                body.classList.add('dark-mode');
+                themeSwitcher.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            themeSwitcher.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                if (body.classList.contains('dark-mode')) {
+                    themeSwitcher.innerHTML = '<i class="fas fa-sun"></i>';
+                    localStorage.setItem('theme', 'dark-mode');
+                } else {
+                    themeSwitcher.innerHTML = '<i class="fas fa-moon"></i>';
+                    localStorage.setItem('theme', 'light-mode');
+                }
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (e.clientX > hideZone) {
+                    themeSwitcher.classList.add('hidden');
+                } else {
+                    themeSwitcher.classList.remove('hidden');
+                }
+            });
+
+            // --- CARRITO ---
+            const cartIcon = document.getElementById('cart-icon');
+            const cartDropdown = document.getElementById('cart-dropdown');
+            const cartItemsList = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total-price');
+            const cartCountElement = document.getElementById('cart-count');
+            const checkoutButton = document.getElementById('checkout-button');
+            const clearCartButton = document.getElementById('clear-cart-button');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-button');
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Función que actualiza el carrito visualmente y guarda
+            function renderCart() {
+                cartItemsList.innerHTML = '';
+                let total = 0;
+                let totalItems = 0;
+
+                if (cart.length === 0) {
+                    cartItemsList.innerHTML = '<p style="text-align: center; color: var(--secondary-text-color, #666);">El carrito está vacío.</p>';
+                } else {
+                    cart.forEach(item => {
+                        const subtotal = item.price * item.quantity;
+                        total += subtotal;
+                        totalItems += item.quantity;
+
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">$${subtotal.toLocaleString('es-CO')}</span>
+                            <span class="cart-item-qty">x${item.quantity}</span>
+                        `;
+                        cartItemsList.appendChild(li);
+                    });
+                }
+
+                cartTotalElement.textContent = `$${total.toLocaleString('es-CO')}`;
+                cartCountElement.textContent = totalItems;
+                localStorage.setItem('cart', JSON.stringify(cart));
+            }
+
+            // Añadir al carrito
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('.product-card');
+                    const productName = productCard.querySelector('h3')?.textContent.trim();
+                    const priceElement = productCard.querySelector('.product-price');
+                    const rawPrice = priceElement?.getAttribute('data-price');
+
+                    if (!productName || !rawPrice) {
+                        console.error('❌ No se pudo obtener el nombre o el precio del producto.');
+                        return;
+                    }
+
+                    const productPrice = parseFloat(rawPrice);
+                    if (isNaN(productPrice)) {
+                        console.error(`❌ Precio inválido para el producto "${productName}":`, rawPrice);
+                        return;
+                    }
+
+                    const existingProduct = cart.find(item => item.name === productName);
+                    if (existingProduct) {
+                        existingProduct.quantity += 1;
+                    } else {
+                        cart.push({ name: productName, price: productPrice, quantity: 1 });
+                    }
+
+                    renderCart();
+                    cartDropdown.classList.add('active');
+                });
+            });
+
+            // Mostrar/ocultar carrito al hacer clic en el ícono
+            cartIcon.addEventListener('click', (e) => {
+                e.preventDefault();
+                cartDropdown.classList.toggle('active');
+            });
+
+            // Ocultar el carrito si se hace clic fuera
+            document.addEventListener('click', (e) => {
+                if (!cartDropdown.contains(e.target) && !cartIcon.contains(e.target)) {
+                    cartDropdown.classList.remove('active');
+                }
+            });
+
+            // Botón de pagar
+            checkoutButton.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('El carrito está vacío. Agrega productos para continuar.');
+                } else {
+                    window.location.href = 'pago.html';
+                }
+            });
+
+            // Botón para vaciar carrito
+            clearCartButton.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('El carrito ya está vacío.');
+                    return;
+                }
+                if (confirm('¿Estás seguro que quieres vaciar el carrito?')) {
+                    cart = [];
+                    renderCart();
+                }
+            });
+
+            // Render inicial
+            renderCart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Tienda de Peluches</title>
+    <link rel="stylesheet" href="servicios.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="index.html" class="logo-link">
+                    <img src="img/logo.png" alt="Logo de la tienda" class="header-logo">
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="peluches.html" class="nav-link">Peluches</a></li>
+                    <li class="nav-item"><a href="servicios.html" class="nav-link active">Servicios</a></li>
+                    <li class="nav-item"><a href="promociones.html" class="nav-link">Promociones</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar..." class="search-input">
+                    <button class="search-button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+                </div>
+                <a href="login.html" class="login-link">
+                    <i class="fas fa-user login-icon"></i>
+                    <span class="login-text">Iniciar Sesión</span>
+                </a>
+                <a href="#" class="cart-link">
+                    <i class="fas fa-shopping-cart cart-icon"></i>
+                    <span class="cart-text">Carrito</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="services-hero">
+            <h1>Servicios Exclusivos de Venta 🧸</h1>
+            <p class="hero-subtitle">
+                Hacemos que cada compra sea una experiencia única. Descubre cómo podemos añadir un toque especial a tu pedido.
+            </p>
+        </section>
+        
+        <section class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h2>Envoltura de Regalo</h2>
+                <p>
+                    Sorprende con una presentación inolvidable. Envolvemos tu peluche en un empaque temático y agregamos una tarjeta personalizada. 
+                </p>
+                <a href="#" class="service-btn">Añadir al Carrito</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <h2>Entrega Express</h2>
+                <p>
+                    ¿Necesitas tu peluche de inmediato? Contamos con un servicio de entrega rápida para que tu regalo llegue a tiempo, justo cuando más lo necesitas.
+                </p>
+                <a href="#" class="service-btn">Consultar Zonas</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-social">
+            <div class="social-icon-box"><i class="fab fa-facebook-f"></i></div>
+            <div class="social-icon-box"><i class="fab fa-instagram"></i></div>
+            <div class="social-icon-box"><i class="fab fa-tiktok"></i></div>
+        </div>
+        <div class="footer-center">
+            <p>&copy; 2024 Peluches. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="theme-switcher">
+        <i class="fas fa-moon"></i>
+    </div>
+    <a href="https://wa.me/TUNUMERO" class="whatsapp-bubble" target="_blank" aria-label="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+   <script>
+        // Lógica del cambio de tema y botones flotantes
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeSwitcher = document.querySelector('.theme-switcher');
+            const body = document.body;
+            const hideZone = window.innerWidth - 150; // La distancia desde el borde derecho
+
+            // Cargar el tema guardado
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark-mode') {
+                body.classList.add('dark-mode');
+                themeSwitcher.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            // Cambiar tema al hacer clic
+            themeSwitcher.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                if (body.classList.contains('dark-mode')) {
+                    themeSwitcher.innerHTML = '<i class="fas fa-sun"></i>';
+                    localStorage.setItem('theme', 'dark-mode');
+                } else {
+                    themeSwitcher.innerHTML = '<i class="fas fa-moon"></i>';
+                    localStorage.setItem('theme', 'light-mode');
+                }
+            });
+
+            // Ocultar botón al mover el mouse al lado derecho
+            document.addEventListener('mousemove', (e) => {
+                if (e.clientX > hideZone) {
+                    themeSwitcher.classList.add('hidden');
+                } else {
+                    themeSwitcher.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Lógica de los botones de compra
+        const buyButtons = document.querySelectorAll('.buy-button');
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                window.location.href = 'confirmacion_compra.html';
+            });
+        });
+    </script>
+
+
+</body>
+</html>
+
